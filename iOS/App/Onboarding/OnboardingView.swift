@@ -48,6 +48,7 @@ struct OnboardingView: View {
             }
         }
         .font(.system(size: 17))
+        .readableWidth(520)
         .padding(28)
         .animation(.smooth, value: step)
         .sheet(isPresented: $picking) {

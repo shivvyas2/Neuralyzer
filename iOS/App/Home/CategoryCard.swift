@@ -33,13 +33,17 @@ struct CategoryCard: View {
         .overlay(shape.strokeBorder(Theme.ink, lineWidth: 2))
     }
 
-    private var detail: String {
-        guard let content = store.results[category] else { return "" }
-        if category == .contacts {
-            let n = content.contactGroups.reduce(0) { $0 + $1.others.count + 1 }
-            return "\(n) contacts"
-        }
-        let bytes = content.bytes
-        return category == .icloudDuplicates || category == .icloudLarge ? formatted(bytes) : aboutSize(bytes)
+    private var detail: String { sizeLabel(category, in: store) }
+}
+
+/// The size, or the contact count, shown next to a category.
+@MainActor
+func sizeLabel(_ category: PhoneCategory, in store: PhoneStore) -> String {
+    guard let content = store.results[category] else { return "" }
+    if category == .contacts {
+        let n = content.contactGroups.reduce(0) { $0 + $1.others.count + 1 }
+        return "\(n) contacts"
     }
+    let bytes = content.bytes
+    return category == .icloudDuplicates || category == .icloudLarge ? formatted(bytes) : aboutSize(bytes)
 }

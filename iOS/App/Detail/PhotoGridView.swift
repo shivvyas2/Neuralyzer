@@ -6,7 +6,11 @@ import SwiftUI
 struct PhotoGridView: View {
     @Environment(PhoneStore.self) private var store
     let content: CategoryContent
-    private let columns = Array(repeating: GridItem(.flexible(), spacing: 6), count: 3)
+    @Environment(\.horizontalSizeClass) private var sizeClass
+    private var columns: [GridItem] {
+        sizeClass == .regular ? [GridItem(.adaptive(minimum: 140), spacing: 8)]
+            : Array(repeating: GridItem(.flexible(), spacing: 6), count: 3)
+    }
 
     var body: some View {
         if content.photoGroups.isEmpty {
@@ -62,17 +66,19 @@ struct PhotoGridView: View {
 /// A local thumbnail; never downloads from iCloud.
 struct Thumbnail: View {
     let id: String
+    @Environment(\.displayScale) private var scale
     @State private var image: UIImage?
 
     var body: some View {
         Color(white: 0.93)
             .overlay { if let image { Image(uiImage: image).resizable().scaledToFill() } }
             .task(id: id) {
+                let side = 220 * scale
                 guard let asset = PHAsset.fetchAssets(withLocalIdentifiers: [id], options: nil).firstObject else { return }
                 let options = PHImageRequestOptions()
                 options.isNetworkAccessAllowed = false
                 options.deliveryMode = .opportunistic
-                PHImageManager.default().requestImage(for: asset, targetSize: CGSize(width: 300, height: 300), contentMode: .aspectFill, options: options) { img, _ in
+                PHImageManager.default().requestImage(for: asset, targetSize: CGSize(width: side, height: side), contentMode: .aspectFill, options: options) { img, _ in
                     if let img { image = img }
                 }
             }

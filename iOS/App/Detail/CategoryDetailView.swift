@@ -11,11 +11,12 @@ struct CategoryDetailView: View {
 
     var body: some View {
         let content = store.results[category] ?? CategoryContent()
+        let isPhotos = !content.photoGroups.isEmpty || !content.photos.isEmpty
         VStack(spacing: 0) {
             ScrollView {
                 VStack(alignment: .leading, spacing: 18) {
                     Text(category.title).font(Theme.title(34))
-                    if !content.photoGroups.isEmpty || !content.photos.isEmpty {
+                    if isPhotos {
                         PhotoGridView(content: content)
                     } else if !content.fileGroups.isEmpty || !content.files.isEmpty {
                         FileListView(content: content)
@@ -23,6 +24,8 @@ struct CategoryDetailView: View {
                         ContactListView(groups: content.contactGroups)
                     }
                 }
+                .frame(maxWidth: isPhotos ? .infinity : 700, alignment: .leading)
+                .frame(maxWidth: .infinity)
                 .padding(20)
             }
             actionBar(content)
@@ -56,6 +59,7 @@ struct CategoryDetailView: View {
             }
         }
         .buttonStyle(InkButtonStyle())
+        .readableWidth(520)
         .padding(.horizontal, 20)
         .padding(.vertical, 12)
         .background(.bar)

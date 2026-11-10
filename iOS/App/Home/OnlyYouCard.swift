@@ -10,24 +10,21 @@ struct OnlyYouCard: View {
         let disk = store.disk
         let finished = Set(done.split(separator: ",").map(String.init)).intersection(cleanupSteps.map(\.id)).count
         let shape = RoundedRectangle(cornerRadius: 20, style: .continuous)
-        NavigationLink(value: Route.cleanOtherApps) {
-            VStack(alignment: .leading, spacing: 8) {
-                Text("Clean other apps").font(Theme.title(22)).foregroundStyle(Theme.ink)
-                Text("WhatsApp, app caches, and System Data").font(.system(size: 14)).foregroundStyle(.secondary)
-                HStack {
-                    Text("\(formatted(disk.free)) free").font(.system(size: 14, weight: .medium))
-                    Spacer()
-                    Text("\(finished) of \(cleanupSteps.count) done").font(.system(size: 14, weight: .medium))
-                }
-                .foregroundStyle(Theme.ink)
-                .padding(.top, 4)
+        VStack(alignment: .leading, spacing: 8) {
+            Text("Clean other apps").font(Theme.title(22)).foregroundStyle(Theme.ink)
+            Text("WhatsApp, app caches, and System Data").font(.system(size: 14)).foregroundStyle(.secondary)
+            HStack {
+                Text("\(formatted(disk.free)) free").font(.system(size: 14, weight: .medium))
+                Spacer()
+                Text("\(finished) of \(cleanupSteps.count) done").font(.system(size: 14, weight: .medium))
             }
-            .padding(18)
-            .frame(maxWidth: .infinity, alignment: .leading)
-            .background(shape.fill(.white))
-            .overlay(shape.strokeBorder(Theme.ink, lineWidth: 2))
+            .foregroundStyle(Theme.ink)
+            .padding(.top, 4)
         }
-        .buttonStyle(.plain)
+        .padding(18)
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .background(shape.fill(.white))
+        .overlay(shape.strokeBorder(Theme.ink, lineWidth: 2))
     }
 }
 
@@ -60,6 +57,7 @@ struct CleanOtherAppsView: View {
                 }
                 .buttonStyle(QuietButtonStyle())
             }
+            .readableWidth()
             .padding(20)
         }
         .onAppear {

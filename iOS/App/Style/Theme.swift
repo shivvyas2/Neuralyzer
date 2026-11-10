@@ -87,3 +87,10 @@ struct AppMark: View {
             .frame(width: size * 0.44, height: size * 0.6)
     }
 }
+
+extension View {
+    /// Keeps lines of text and full-width buttons from stretching across an iPad screen.
+    func readableWidth(_ width: CGFloat = 700) -> some View {
+        frame(maxWidth: width).frame(maxWidth: .infinity)
+    }
+}
