@@ -15,6 +15,15 @@ enum Snapshot {
         }
     }
 
+    /// NEURALYZER_ROUTE=organize or recommended opens that screen at launch.
+    @MainActor static var route: HomeRoute? {
+        switch ProcessInfo.processInfo.environment["NEURALYZER_ROUTE"] {
+        case "organize": .organize
+        case "recommended": .recommended
+        default: nil
+        }
+    }
+
     /// NEURALYZER_ASSUME_ACCESS=1 skips the Full Disk Access gate for layout checks.
     static var assumeAccess: Bool { ProcessInfo.processInfo.environment["NEURALYZER_ASSUME_ACCESS"] == "1" }
 }

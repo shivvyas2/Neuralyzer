@@ -16,6 +16,10 @@ struct HomeView: View {
                         Button { path.append(.recommended) } label: { RecommendedCard() }
                             .buttonStyle(.plain)
                     }
+                    if !store.proposals.isEmpty || store.canUndoOrganize {
+                        Button { path.append(.organize) } label: { OrganizeCard() }
+                            .buttonStyle(.plain)
+                    }
                     LazyVGrid(columns: columns, spacing: 20) {
                         ForEach(store.categories, id: \.id) { result in
                             Button { path.append(.category(result.id)) } label: { CategoryCard(result: result) }
@@ -34,11 +38,17 @@ struct HomeView: View {
                 switch route {
                 case .category(let id): CategoryDetailView(category: id)
                 case .recommended: RecommendedView()
+                case .organize: OrganizeView()
                 }
             }
             .toolbar(.hidden, for: .windowToolbar)
         }
-        .onAppear { if store.results.isEmpty && !store.scanning { store.scan() } }
+        .onAppear {
+            if store.results.isEmpty && !store.scanning { store.scan() }
+            #if DEBUG
+            if let route = Snapshot.route { path = [route] }
+            #endif
+        }
     }
 
     private var header: some View {
@@ -67,4 +77,5 @@ struct HomeView: View {
 enum HomeRoute: Hashable {
     case category(CategoryID)
     case recommended
+    case organize
 }
