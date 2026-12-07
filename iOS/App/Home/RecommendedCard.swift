@@ -30,7 +30,7 @@ struct RecommendedCard: View {
     }
 }
 
-enum Route: Hashable { case recommended, cleanOtherApps }
+enum Route: Hashable { case recommended, cleanOtherApps, organize }
 
 /// Every recommendation with its photos or files; one button deletes what is checked.
 struct RecommendedView: View {

@@ -33,6 +33,10 @@ struct StackHomeView: View {
                         NavigationLink(value: Route.recommended) { RecommendedCard() }
                             .buttonStyle(.plain)
                     }
+                    if !store.filing.isEmpty || store.canUndoOrganize {
+                        NavigationLink(value: Route.organize) { OrganizeCard() }
+                            .buttonStyle(.plain)
+                    }
                     LazyVGrid(columns: columns, spacing: 14) {
                         ForEach(store.categories, id: \.self) { category in
                             NavigationLink(value: category) { CategoryCard(category: category) }
@@ -51,6 +55,7 @@ struct StackHomeView: View {
                 switch route {
                 case .recommended: RecommendedView()
                 case .cleanOtherApps: CleanOtherAppsView()
+                case .organize: OrganizeView()
                 }
             }
             .toolbar(.hidden, for: .navigationBar)

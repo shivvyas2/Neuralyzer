@@ -35,6 +35,10 @@ final class PhoneStore {
     var hasFolder = FolderAccess.hasFolder
     /// What Neuralyzer suggests deleting, largest first.
     var recommended: [Recommendation] = []
+    /// Loose files in the iCloud Drive folder, with the folder each belongs in.
+    var filing: [FileProposal] = []
+    var filingSelection: Set<String> = []
+    var canUndoOrganize = UserDefaults.standard.data(forKey: PhoneStore.lastOrganizeKey) != nil
     private var photoIndex: [String: PhotoInfo] = [:]
     private var fileIndex: [String: FileInfo] = [:]
 
@@ -85,6 +89,7 @@ final class PhoneStore {
         results = [:]
         recommended = []
         selection = []
+        planOrganize()
         let scanner = photos
         let canPhotos = photosAccess == .authorized || photosAccess == .limited
         let canContacts = contactsAccess == .authorized || contactsAccess == .limited
@@ -307,6 +312,59 @@ final class PhoneStore {
         try? FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
         let stamp = Date().formatted(.iso8601.year().month().day().time(includingFractionalSeconds: false)).replacingOccurrences(of: ":", with: ".")
         return (try? data.write(to: folder.appending(path: "Contacts \(stamp) \(UUID().uuidString.prefix(4)).vcf"))) != nil
+    }
+
+    // MARK: Organize
+
+    nonisolated static let lastOrganizeKey = "lastOrganize"
+
+    /// Looks at the loose files at the top of the granted folder. Runs with each scan and after each move.
+    func planOrganize() {
+        Task {
+            let found = await Task.detached { FolderAccess.withFolder { organizeProposals(in: $0) } ?? [] }.value
+            filing = found
+            filingSelection = Set(found.filter(\.confident).map(\.id))
+        }
+    }
+
+    func toggleFiling(_ id: String) {
+        if filingSelection.contains(id) { filingSelection.remove(id) } else { filingSelection.insert(id) }
+    }
+
+    /// Moves the files into their folders, coordinated with iCloud. Returns how many could not move.
+    func organizeFiles(_ items: [FileProposal]) async -> Int {
+        let result = await Task.detached {
+            FolderAccess.withFolder { organize(items, in: $0, move: Self.coordinatedMove) } ?? (moves: [], failed: items.map(\.name))
+        }.value
+        if !result.moves.isEmpty, let data = try? JSONEncoder().encode(result.moves) {
+            UserDefaults.standard.set(data, forKey: Self.lastOrganizeKey)
+            canUndoOrganize = true
+        }
+        let moved = Set(items.map(\.id))
+        filing.removeAll { moved.contains($0.id) }
+        filingSelection.subtract(moved)
+        planOrganize()
+        return result.failed.count
+    }
+
+    /// Puts the last batch back where it was.
+    func undoOrganize() async {
+        guard let data = UserDefaults.standard.data(forKey: Self.lastOrganizeKey),
+              let moves = try? JSONDecoder().decode([OrganizeMove].self, from: data) else { return }
+        _ = await Task.detached { FolderAccess.withFolder { NeuralyzerPhoneKit.undoOrganize(moves, in: $0, move: Self.coordinatedMove) } }.value
+        UserDefaults.standard.removeObject(forKey: Self.lastOrganizeKey)
+        canUndoOrganize = false
+        planOrganize()
+    }
+
+    nonisolated private static func coordinatedMove(_ from: URL, _ to: URL) throws {
+        var coordinationError: NSError?
+        var moveError: Error?
+        NSFileCoordinator().coordinate(writingItemAt: from, options: .forMoving, writingItemAt: to, options: .forReplacing,
+                                       error: &coordinationError) { source, target in
+            do { try FileManager.default.moveItem(at: source, to: target) } catch { moveError = error }
+        }
+        if let error = coordinationError ?? moveError { throw error }
     }
 
     private func removeEverywhere(_ ids: Set<String>) {

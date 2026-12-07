@@ -3,7 +3,7 @@ import SwiftUI
 
 /// What the sidebar can show in the detail column.
 enum SidebarItem: Hashable {
-    case home, recommended, cleanOtherApps
+    case home, recommended, cleanOtherApps, organize
     case category(PhoneCategory)
 }
 
@@ -39,6 +39,7 @@ struct SplitHomeView: View {
         case .home: SplitOverview(selection: $selection)
         case .recommended: RecommendedView()
         case .cleanOtherApps: CleanOtherAppsView()
+        case .organize: OrganizeView()
         case .category(let c): CategoryDetailView(category: c)
         }
     }
@@ -58,6 +59,9 @@ private struct Sidebar: View {
                     if !store.recommended.isEmpty {
                         let total = store.recommended.reduce(Int64(0)) { $0 + $1.bytes }
                         row(.recommended, "Recommended", "checkmark", Theme.yellow, size: aboutSize(total).replacingOccurrences(of: "About ", with: ""))
+                    }
+                    if !store.filing.isEmpty || store.canUndoOrganize {
+                        row(.organize, "Organize", "folder", Theme.green, size: store.filing.isEmpty ? "" : "\(store.filing.count)")
                     }
                     ForEach(store.categories, id: \.self) { c in
                         row(.category(c), c.title, c.symbol, Theme.tint(for: c),
@@ -119,6 +123,10 @@ private struct SplitOverview: View {
                 AccessNotice()
                 if !store.recommended.isEmpty {
                     Button { selection = .recommended } label: { RecommendedCard() }
+                        .buttonStyle(.plain)
+                }
+                if !store.filing.isEmpty || store.canUndoOrganize {
+                    Button { selection = .organize } label: { OrganizeCard() }
                         .buttonStyle(.plain)
                 }
                 LazyVGrid(columns: columns, spacing: 14) {
