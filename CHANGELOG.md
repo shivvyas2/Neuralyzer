@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.3.0
+
+- Organize: a new card on Home files what waits in Downloads and on the Desktop. Files join folders you already keep, papers go to topic folders by name or by what they say, and media, projects, books, and fonts go to their usual places. You review every move first, can pick another folder, and can undo the last batch.
+- Neuralyzer for iPhone and iPad gets Organize too, for the loose files at the top of the iCloud Drive folder you granted: they move into folders inside it, by matching folder name, topic, or kind of file, with the same review and undo.
+
 ## 1.2.0
 
 - A Recommended card on Home: Xcode build data, package and app caches, Claude Code caches, simulators that no longer run, crash reports, and installers you already used, each with its reason. Personal files are never suggested.

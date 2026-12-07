@@ -25,6 +25,22 @@ A plain Mac app that finds what is filling your disk and cleans it. Website: [ne
 
 Rebuildable data is preselected. Your own files never are. Every clean is written to `~/Library/Logs/Neuralyzer/clean.log`.
 
+## Organize
+
+Neuralyzer also files what piles up in Downloads and on the Desktop. Each file is shown under the folder it would move to, and nothing moves until you press Organize.
+
+| What it is | Where it goes |
+|---|---|
+| A name that matches a folder you already keep in Documents | That folder |
+| Invoices, leases, resumes, tickets, transcripts, and other papers, by name or by the text of the first pages | The matching topic folder in Documents, such as Money, Home, Career, Travel, Health, Education, or Identity |
+| Screenshots and screen recordings | `Pictures/Screenshots`, `Movies/Screen Recordings` |
+| Photos, videos, audio | `Pictures`, `Movies`, `Music/Audio` |
+| Code projects | `~/Projects` |
+| Books, fonts, design files | `Documents/Books`, `Fonts`, `Design` |
+| Anything else | `Documents/Unsorted`, unchecked until you say so |
+
+Right click a row to choose another folder. Nothing is overwritten, installers and unfinished downloads are left alone, and Undo Last puts the last batch back.
+
 ## Neuralyzer for iPhone
 
 The same cleaner for your iPhone, in `iOS/`. It cleans what iOS lets an app reach:
@@ -36,6 +52,7 @@ The same cleaner for your iPhone, in `iOS/`. It cleans what iOS lets an app reac
 | WhatsApp | Photos and videos WhatsApp saved to your camera roll |
 | iCloud Duplicates, iCloud Large & Old | Files in the iCloud Drive folder you choose |
 | Contacts | Duplicate contacts in the same account, merged, with a backup saved first |
+| Organize | Loose files at the top of that iCloud Drive folder, filed into folders inside it. You review every move and can undo the last batch. |
 
 iOS gives no app access to other apps' caches, WhatsApp's own storage, Maps data, or System Data, so Neuralyzer does not claim to clean them. The last card lists the steps only you can take for those. Photo sizes are estimates, since iOS does not share exact ones. Deleted photos stay in Recently Deleted for 30 days.
 
