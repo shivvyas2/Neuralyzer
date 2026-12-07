@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Neuralyzer Privacy</title>
+<meta name="description" content="Neuralyzer collects nothing. No account, no analytics, no network calls.">
+<link rel="icon" href="icon.png">
+<style>
+  :root { --ink: #1f1f24; --muted: #6b6b73; --hair: rgba(31,31,36,.1); --faint: #a0a0a8;
+    --serif: "New York", ui-serif, "Iowan Old Style", "Apple Garamond", Georgia, serif;
+    --sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", Helvetica, Arial, sans-serif; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: var(--sans); color: var(--ink); background: #fff; -webkit-font-smoothing: antialiased; -webkit-text-size-adjust: 100%; }
+  a { color: inherit; text-underline-offset: 3px; text-decoration-color: var(--faint); }
+  .wrap { max-width: 720px; margin: 0 auto; padding: 0 24px; }
+  header .wrap { display: flex; align-items: center; height: 68px; }
+  .brand { display: flex; align-items: center; gap: 10px; font-family: var(--serif); font-size: 20px; letter-spacing: -0.02em; text-decoration: none; }
+  .brand img { width: 28px; height: 28px; }
+  main { padding: 56px 0 96px; }
+  h1, h2 { font-family: var(--serif); font-weight: 400; letter-spacing: -0.025em; }
+  h1 { font-size: clamp(40px, 6vw, 60px); line-height: 1.05; }
+  h2 { font-size: 26px; line-height: 1.15; margin-top: 44px; }
+  p, li { font-size: 17px; line-height: 1.6; color: var(--muted); }
+  p { margin-top: 14px; }
+  ul { margin: 14px 0 0 20px; }
+  li { margin-top: 6px; }
+  .date { font-size: 14px; }
+  footer { border-top: 1px solid var(--hair); color: var(--muted); font-size: 13px; padding: 26px 0 40px; }
+  footer .wrap { display: flex; justify-content: space-between; gap: 20px; flex-wrap: wrap; }
+  footer a { color: var(--ink); text-decoration: none; }
+</style>
+</head>
+<body>
+<header><div class="wrap"><a class="brand" href="/"><img src="icon.png" alt="">Neuralyzer</a></div></header>
+<main><div class="wrap">
+<h1>Privacy</h1>
+<p class="date">Last updated December 7, 2026. This covers Neuralyzer for Mac, iPhone, and iPad.</p>
+<p>Neuralyzer collects nothing. It has no account, no analytics, no ads, and it makes no network calls. Everything it reads stays on your device.</p>
+
+<h2>What the app reads</h2>
+<ul>
+  <li><b>Photos and videos</b>, on iPhone and iPad, when you allow it. Neuralyzer compares small thumbnails on your device to find duplicates, screenshots, blurry shots, and big videos. Nothing is uploaded.</li>
+  <li><b>Contacts</b>, on iPhone and iPad, when you allow it. Neuralyzer compares names, phone numbers, and emails on your device to find duplicates. Before it merges any, it saves a backup file in its own folder in the Files app.</li>
+  <li><b>An iCloud Drive folder</b>, on iPhone and iPad, only the one you choose. Neuralyzer reads file names, sizes, and dates to find duplicates and large files.</li>
+  <li><b>Folders on your Mac</b>, when you turn on Full Disk Access. Neuralyzer reads names and sizes to find caches, build folders, and large files. A log of what you cleaned is kept on your Mac at <code>~/Library/Logs/Neuralyzer/clean.log</code>.</li>
+</ul>
+
+<h2>What leaves your device</h2>
+<p>Nothing. Neuralyzer has no server. The developer never sees your photos, contacts, files, or how you use the app.</p>
+
+<h2>What gets deleted or moved</h2>
+<p>Only what you select. Neuralyzer suggests, and you decide. Nothing is deleted, merged, or moved until you review the list and confirm it. Sizes shown as "About" are estimates.</p>
+<ul>
+  <li><b>Photos and videos</b> you delete go to Recently Deleted in Photos, where iOS keeps them for about 30 days.</li>
+  <li><b>iCloud Drive files</b> go to Recently Deleted in Files.</li>
+  <li><b>Contacts</b> you merge are combined into one card. A backup file is saved in the app's folder in Files first.</li>
+  <li><b>On the Mac</b>, your own files go to the Trash. Caches, build folders, and other files that apps can make again are removed directly and do not go to the Trash.</li>
+  <li><b>Organize</b>, on the Mac, moves files into folders. The last moves can be undone from the app.</li>
+</ul>
+<h2>We cannot recover anything</h2>
+<p>Because nothing leaves your device, the developer has no copy of your photos, contacts, or files, and cannot restore, return, or recover anything you delete, merge, or move with Neuralyzer. Recovery is only possible through what your device already offers: Recently Deleted, the Trash, the contact backup file, or your own iCloud or Time Machine backup. Once those are emptied or expire, the items are gone.</p>
+<p>Neuralyzer makes no promise that a deleted, merged, or moved item can be recovered, and no promise about how much space you will get back.</p>
+<h2>Use at your own discretion</h2>
+<p>You choose what to remove, and you are responsible for that choice. Look through each list before you confirm, and keep a current backup of anything you cannot afford to lose.</p>
+<p>Neuralyzer is provided as is, without warranties of any kind, to the fullest extent the law allows. The developer is not liable for lost data, lost files, or any other loss that comes from using the app. Nothing here limits rights you have under the law of your country that cannot be waived. The full terms are on the <a href="/terms">Terms</a> page.</p>
+<h2>Permissions</h2>
+<p>You can take back any permission in Settings at any time. The app keeps working with whatever is left.</p>
+
+<h2>Children</h2>
+<p>Neuralyzer collects no data from anyone, including children.</p>
+
+<h2>Changes</h2>
+<p>If this policy changes, the new version will be posted on this page with a new date.</p>
+
+<h2>Contact</h2>
+<p>Questions go to <a href="https://github.com/shivvyas2/Neuralyzer/issues">github.com/shivvyas2/Neuralyzer/issues</a>. The code is public, so you can read every line.</p>
+
+</div></main>
+<footer><div class="wrap">
+  <span>Copyright 2026 Shiv Vyas.</span>
+  <span><a href="/">Home</a>&nbsp;&nbsp;&nbsp;<a href="/privacy">Privacy</a>&nbsp;&nbsp;&nbsp;<a href="/terms">Terms</a>&nbsp;&nbsp;&nbsp;<a href="/support">Support</a>&nbsp;&nbsp;&nbsp;<a href="https://github.com/shivvyas2/Neuralyzer">GitHub</a></span>
+</div></footer>
+</body>
+</html>
