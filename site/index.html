@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Neuralyzer for Mac</title>
-<meta name="description" content="A plain Mac app that finds what is filling your disk and cleans it. Xcode, simulators, Claude Code, caches, and the big files you forgot.">
+<title>Neuralyzer: Storage Cleaner for Mac, iPhone, and iPad</title>
+<meta name="description" content="Free, open-source storage cleaner for Mac, iPhone, and iPad. Find Mac caches, duplicate photos, large videos, and more. Review everything and clean only what you pick.">
 <link rel="icon" href="icon.png">
 <style>
   :root {
@@ -170,6 +170,12 @@
     .panel { gap: 28px; }
   }
 
+  @media (max-width: 400px) {
+    .nav .brand { gap: 6px; font-size: 18px; }
+    .nav .brand img { width: 24px; height: 24px; }
+    .nav .btn.small { padding: 9px 12px; }
+  }
+
   @media (prefers-reduced-motion: reduce) {
     html { scroll-behavior: auto; }
     .cat { transition: none; }
@@ -188,7 +194,7 @@
       <a href="#setup">Setup</a>
       <a href="https://github.com/shivvyas2/Neuralyzer">GitHub</a>
     </nav>
-    <a class="btn small" href="https://github.com/shivvyas2/Neuralyzer/releases/latest/download/Neuralyzer.dmg">Download</a>
+    <a class="btn small" data-download-primary href="https://github.com/shivvyas2/Neuralyzer/releases/latest/download/Neuralyzer.dmg">Download for Mac</a>
   </div>
 </header>
 
@@ -196,13 +202,14 @@
 
   <section class="hero center">
     <div class="wrap">
-      <h1>Clean your Mac<br>without the guesswork.</h1>
-      <p class="lede">Neuralyzer finds what is filling your disk, sorts it by what it is, and cleans only what you pick. Xcode, simulators, Claude Code, caches, and the big files you forgot.</p>
+      <h1>Clean your Mac or iPhone<br>without the guesswork.</h1>
+      <p class="lede">Neuralyzer finds the clutter on your Mac, iPhone, or iPad and cleans only what you pick. Xcode and package caches on Mac. Duplicate photos, large videos, and duplicate contacts on iOS.</p>
       <div class="cta">
-        <a class="btn" href="https://github.com/shivvyas2/Neuralyzer/releases/latest/download/Neuralyzer.dmg">Download for Mac</a>
+        <a class="btn" data-download-primary href="https://github.com/shivvyas2/Neuralyzer/releases/latest/download/Neuralyzer.dmg">Download for Mac</a>
+        <a class="link" data-download-alternate href="https://apps.apple.com/us/app/neuralyzer-storage-cleaner/id6828719384">Download for iOS</a>
         <a class="link" href="https://github.com/shivvyas2/Neuralyzer">View the source</a>
       </div>
-      <p class="fine">Free and open source. macOS 15 or later.</p>
+      <p class="fine">Free and open source. macOS 15+ or iOS / iPadOS 18+.</p>
     </div>
 
     <div class="fan" id="fan" aria-label="Categories Neuralyzer finds">
@@ -250,7 +257,7 @@
 
   <section class="tools center">
     <div class="wrap">
-      <p>Knows where these keep their clutter</p>
+      <p>On Mac, knows where these keep their clutter</p>
       <div class="chips">
         <span class="chip">Xcode</span><span class="chip">Simulator</span><span class="chip">Claude Code</span><span class="chip">npm</span><span class="chip">pnpm</span><span class="chip">Yarn</span><span class="chip">Bun</span><span class="chip">Homebrew</span><span class="chip">CocoaPods</span><span class="chip">Gradle</span><span class="chip">Cargo</span><span class="chip">Docker</span><span class="chip">UTM</span><span class="chip">Ollama</span><span class="chip">Time Machine</span><span class="chip">macOS</span>
       </div>
@@ -272,7 +279,7 @@
 
   <section class="switcher" id="categories">
     <div class="wrap center">
-      <h2>Sorted by what it is.</h2>
+      <h2>Mac clutter, sorted by what it is.</h2>
       <p class="lede" style="margin-top:18px">Every card is one kind of clutter, sized and ready. Open one to see exactly what is inside.</p>
       <div class="tabs" role="tablist" aria-label="Categories">
         <button role="tab" aria-selected="true" aria-controls="p-xcode" id="t-xcode">Xcode</button>
@@ -343,7 +350,7 @@
 
   <section class="safety" id="safety">
     <div class="wrap">
-      <h2 class="center">Careful by design.</h2>
+      <h2 class="center">Careful by design, on your Mac.</h2>
       <p class="lede center" style="margin:18px auto 0">An app that deletes files has one job before all others: delete only the right ones.</p>
       <div class="grid2">
         <div class="safe box">
@@ -372,7 +379,7 @@
 
   <section class="setup center" id="setup">
     <div class="wrap">
-      <h2>Ready in a minute.</h2>
+      <h2>Set up your Mac in a minute.</h2>
       <div class="steps">
         <div class="step box" style="--c: var(--lavender)"><h3>Open the app.</h3><p>Drag Neuralyzer to Applications and open it. It is signed and notarized by Apple.</p></div>
         <div class="step box" style="--c: var(--yellow)"><h3>Allow Full Disk Access.</h3><p>One button opens the right page in System Settings. Flip the switch and the app moves on by itself.</p><div class="toggle"><span>Neuralyzer</span><span class="sw"></span></div></div>
@@ -387,7 +394,8 @@
       <h2>Make room.</h2>
       <p class="lede">No account, no analytics, and no network calls. The code is public, so you can read every line that decides what gets deleted.</p>
       <div class="cta">
-        <a class="btn" href="https://github.com/shivvyas2/Neuralyzer/releases/latest/download/Neuralyzer.dmg">Download for Mac</a>
+        <a class="btn" data-download-primary href="https://github.com/shivvyas2/Neuralyzer/releases/latest/download/Neuralyzer.dmg">Download for Mac</a>
+        <a class="link" data-download-alternate href="https://apps.apple.com/us/app/neuralyzer-storage-cleaner/id6828719384">Download for iOS</a>
         <a class="link" href="https://github.com/shivvyas2/Neuralyzer">Read the source</a>
       </div>
     </div>
@@ -403,6 +411,25 @@
 </footer>
 
 <script>
+  // iPadOS can identify itself as a Mac, but still reports multiple touch points.
+  const isMobile = /iPhone|iPad|iPod|Android|Mobile/i.test(navigator.userAgent)
+    || navigator.userAgentData?.mobile === true
+    || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  if (isMobile) {
+    const primaryLinks = document.querySelectorAll('[data-download-primary]');
+    const alternateLinks = document.querySelectorAll('[data-download-alternate]');
+    const macURL = primaryLinks[0].href;
+    const iosURL = alternateLinks[0].href;
+    primaryLinks.forEach(link => {
+      link.href = iosURL;
+      link.textContent = 'Download for iOS';
+    });
+    alternateLinks.forEach(link => {
+      link.href = macURL;
+      link.textContent = 'Download for Mac';
+    });
+  }
+
   // Tabs
   const tabs = [...document.querySelectorAll('[role="tab"]')];
   function select(tab) {
