@@ -15,6 +15,14 @@ struct NeuralyzerApp: App {
     }
 }
 
+extension View {
+    /// No bar or title at the top of the window. `.toolbar(.hidden)` would hide the close, minimise
+    /// and zoom buttons too, because they live in the same bar.
+    func clearWindowToolbar() -> some View {
+        toolbar(removing: .title).toolbarBackgroundVisibility(.hidden, for: .windowToolbar)
+    }
+}
+
 struct RootView: View {
     @Environment(ScanStore.self) private var store
     @Environment(\.scenePhase) private var scenePhase

@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.3.1
+
+- Neuralyzer no longer quits at launch when a text file on the Desktop or in Downloads can't be read. It skips the file's text and files it by name.
+- The close, minimise and zoom buttons are back on every screen.
+
 ## 1.3.0
 
 - Organize: a new card on Home files what waits in Downloads and on the Desktop. Files join folders you already keep, papers go to topic folders by name or by what they say, and media, projects, books, and fonts go to their usual places. You review every move first, can pick another folder, and can undo the last batch.

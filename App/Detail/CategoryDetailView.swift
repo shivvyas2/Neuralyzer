@@ -51,7 +51,7 @@ struct CategoryDetailView: View {
         .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
         .background(Theme.background)
         .navigationBarBackButtonHidden()
-        .toolbar(.hidden, for: .windowToolbar)
+        .clearWindowToolbar()
         .sheet(isPresented: $confirming) { CleanSheet(items: selected) }
         .onChange(of: items.isEmpty) { _, empty in if empty && !store.scanning { dismiss() } }
     }

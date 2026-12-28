@@ -29,7 +29,7 @@ public struct ProcessRunner: CommandRunner {
             DispatchQueue.global().asyncAfter(deadline: .now() + timeout, execute: watchdog)
             defer { watchdog.cancel() }
             // Read before waiting so a large output cannot fill the pipe and stall the process.
-            let data = out.fileHandleForReading.readDataToEndOfFile()
+            let data = try out.fileHandleForReading.readToEnd() ?? Data()
             p.waitUntilExit()
             guard p.terminationStatus == 0 else { throw CommandFailed(status: p.terminationStatus) }
             return data

@@ -158,10 +158,16 @@ public let readLeadingText: TextReader = { url in
     case "txt", "md":
         guard let handle = try? FileHandle(forReadingFrom: url) else { return nil }
         defer { try? handle.close() }
-        return String(data: handle.readData(ofLength: 8000), encoding: .utf8)
+        return leadingBytes(handle, 8000).flatMap { String(data: $0, encoding: .utf8) }
     default:
         return nil
     }
+}
+
+/// The first bytes of an open file, or nil when it can't be read (a cloud file that times out, a drive
+/// that went away). `readData(ofLength:)` raises an Objective-C exception then, which Swift can't catch.
+func leadingBytes(_ handle: FileHandle, _ count: Int) -> Data? {
+    try? handle.read(upToCount: count)
 }
 
 /// Looks at what waits in Downloads and on the Desktop and says where each thing belongs.

@@ -81,6 +81,17 @@ final class OrganizeTests: XCTestCase {
         XCTAssertEqual(folder(plan["trip"], home), "Pictures")
     }
 
+    func testAFileThatCannotBeReadIsSkippedInsteadOfCrashing() throws {
+        let url = FileManager.default.temporaryDirectory.appending(path: "\(UUID().uuidString).txt")
+        try Data("hello".utf8).write(to: url)
+        defer { try? FileManager.default.removeItem(at: url) }
+        // Open for writing only, so every read fails.
+        let broken = try FileHandle(forWritingTo: url)
+        defer { try? broken.close() }
+        XCTAssertNil(leadingBytes(broken, 8000))
+        XCTAssertEqual(readLeadingText(url), "hello")
+    }
+
     func testInstallersAppsHiddenFilesAndDownloadsInProgressStay() async {
         let home = FakeHome()
         home.file("Downloads/Tool.dmg", modified: old)
