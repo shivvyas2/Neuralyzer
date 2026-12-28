@@ -10,7 +10,9 @@ public enum Access {
             if (try? fm.contentsOfDirectory(atPath: home.appendingPathComponent(path).path)) != nil { return true }
         }
         let tcc = home.appendingPathComponent("Library/Application Support/com.apple.TCC/TCC.db")
-        return (try? FileHandle(forReadingFrom: tcc))?.readData(ofLength: 1).isEmpty == false
+        guard let handle = try? FileHandle(forReadingFrom: tcc) else { return false }
+        defer { try? handle.close() }
+        return leadingBytes(handle, 1)?.isEmpty == false
     }
 }
 

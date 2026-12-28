@@ -145,7 +145,7 @@ struct OrganizeView: View {
         .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
         .background(Theme.background)
         .navigationBarBackButtonHidden()
-        .toolbar(.hidden, for: .windowToolbar)
+        .clearWindowToolbar()
     }
 
     private var allSelected: Bool {

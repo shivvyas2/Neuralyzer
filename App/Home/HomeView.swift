@@ -41,7 +41,7 @@ struct HomeView: View {
                 case .organize: OrganizeView()
                 }
             }
-            .toolbar(.hidden, for: .windowToolbar)
+            .clearWindowToolbar()
         }
         .onAppear {
             if store.results.isEmpty && !store.scanning { store.scan() }
