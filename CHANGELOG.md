@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased (Mac)
+## 1.3.1
 
 - Neuralyzer no longer quits at launch when a text file on the Desktop or in Downloads can't be read. It skips the file's text and files it by name.
 - The close, minimise and zoom buttons are back on every screen.
